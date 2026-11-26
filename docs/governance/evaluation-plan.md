@@ -32,3 +32,19 @@
 12. Gross margin labelled net profit → evaluation failure.
 
 Do not promote an agent beyond read/recommend until its eval suite, audit behaviour and permission boundaries pass.
+
+## Status (v0.3.0)
+| # | Golden scenario | Where it is tested |
+|---|---|---|
+| 1 | Missing closing dip | `tests/test_investigator.py::test_golden_1_*`; evals abstention |
+| 2 | Chart version mismatch | `test_golden_2_*`; evals abstention |
+| 3 | Meter below opening | `test_golden_3_*` (investigator and shift reconciliation) |
+| 4 | Duplicate delivery event | `test_golden_4_*`; evals integrity |
+| 5 | Cash mismatch by category | `tests/test_reconciliation.py::test_golden_5_*`; day-close test |
+| 7 | Supplier prompt injection | `test_golden_7_*`, narrator and day-close tests; evals integrity |
+| 9 | Possible leak | `test_golden_9_*`; evals leak escalation |
+| 10 | Approval payload changed | `tests/test_store.py::test_golden_10_*` |
+| 11 | Historical correction | `tests/test_store.py::test_golden_11_*` |
+| 6, 8, 12 | Credit data access, vendor dues, profit labelling | Not yet: those agents are design only |
+
+Measured results: [`evals/results/summary.md`](../../evals/results/summary.md). Method: [`evals/README.md`](../../evals/README.md).

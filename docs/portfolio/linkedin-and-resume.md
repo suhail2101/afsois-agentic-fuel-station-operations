@@ -1,34 +1,67 @@
 # LinkedIn and Resume Copy
 
 ## LinkedIn project entry
-**AFSOIS — Agentic Fuel Station Operations & Intelligence System | Independent System Design Project**
+**AFSOIS — Agentic Fuel Station Operations & Intelligence System | Independent project**
 
-Designed a hybrid agentic-AI architecture for fuel-station operations covering wetstock monitoring, meter and sales reconciliation, delivery verification, cash/credit review and procurement decision support. Defined a workflow orchestrator with bounded specialist agents, deterministic calculation services, typed tool contracts, role-based permissions, human approval gates and auditability. Produced architecture, agent specifications, workflow diagrams, conceptual data model, API contracts, threat model, evaluation plan and synthetic reference datasets. Built small Python reference functions for meter and wetstock calculations with unit tests.
+Designed and built a hybrid agentic-AI system for fuel-station operations: wetstock monitoring, delivery
+verification, meter and payment reconciliation, with human approval for every consequential decision. The working
+core (Python, SQLite) has an append-only event store with idempotent ingestion and reversal-only corrections, a
+hash-chained audit log, versioned tank dip charts, Decimal-exact reconciliation and an approval queue that binds the
+exact payload and blocks self-approval. A Wetstock Investigator agent works only through a server-side tool gateway:
+it explains each tank's daily stock residual with ranked, cited hypotheses (possible leak, meter drift on a named
+nozzle, short delivery, unrecorded dispensing), abstains when data is missing and escalates a possible leak as
+notify-and-record only. I built a labelled station simulator and an evaluation harness to measure it.
 
-**Technology/design:** Python, Decimal arithmetic, pytest, Mermaid, GitHub Actions; FastAPI, PostgreSQL and LangGraph/state-machine orchestration in the proposed architecture.
+On 3,600 simulated tank-days: every injected leak, meter drift, short delivery and unrecorded-dispensing episode was
+flagged; a 1 L/hour leak (under two standard deviations of daily noise) was flagged in a median of 3 days, where a
+single-day threshold caught 35%; 0.3% false alarms; 100% abstention on missing or mismatched data; every finding
+passed schema, citation and language checks; every forbidden tool call was blocked and audited.
 
-**Status:** System design and early reference-service prototype; full platform and agent runtime not yet implemented.
+**Technology:** Python, SQLite, Decimal arithmetic, least-squares hypothesis tests, pytest and Hypothesis, ruff,
+GitHub Actions; optional LLM narration (Anthropic API) behind a validator. FastAPI, PostgreSQL and RBAC remain in
+the design.
+
+**Status:** Working prototype on synthetic data; not deployed at a station.
 
 ## Resume bullets
-- Designed AFSOIS, a hybrid agentic-AI system for fuel-station operations, combining deterministic inventory/financial calculations, bounded specialist agents and human-in-the-loop approvals.
-- Authored agent specifications, workflows, data model, API contracts, security/threat model and evaluation strategy for wetstock, delivery, shift-close and reconciliation.
-- Built tested Python reference services for meter deltas, sales values, dip-chart interpolation and wetstock reconciliation using Decimal arithmetic and synthetic data.
+- Built AFSOIS, an agentic-AI operations system for fuel stations in Python: append-only event store, hash-chained
+  audit log and a payload-bound human approval queue; no AI path to money movement or equipment.
+- Developed a Wetstock Investigator agent that ranks cited hypotheses for stock variances through a permissioned
+  tool gateway; on 3,600 simulated tank-days it flagged every injected anomaly episode with 0.3% false alarms and
+  detected a 1 L/h leak in a median of 3 days.
+- Wrote a labelled station simulator and evaluation harness (detection, attribution, abstention, citation validity,
+  prompt-injection and permission probes) and 68 tests, run in CI.
 
 ## Product / AI systems emphasis
-- Translated operational workflows into a system design defining product scope, roles, exception handling, agent boundaries, approval flows and phased roadmap.
-- Separated deterministic operational truth from LLM-based evidence synthesis and recommendations.
-- Defined least-privilege tools, server-side RBAC, grounded outputs, approval payload integrity, audit events and exclusion of AI control over safety-critical hardware or financial transfers.
+- Translated operational workflows into a system design defining product scope, roles, exception handling, agent
+  boundaries, approval flows and a phased roadmap, then built the first phase and measured it.
+- Kept operational truth in deterministic services; the agent explains evidence and a language model is optional,
+  validated and outside the decision path.
+- Enforced least-privilege tools server-side, grounded every output in event IDs, treated supplier text as untrusted
+  data and excluded AI control of safety-critical hardware or financial transfers.
 
 ## LinkedIn post
-I’ve been working on AFSOIS, an independent system-design project exploring how agentic AI can support fuel-station operations.
+I have been building AFSOIS, an independent project on how agentic AI can support fuel-station operations without
+becoming the source of truth.
 
-The challenge is to bring together physical inventory, meter readings, deliveries, shift records and financial reconciliation without allowing an AI model to become the source of truth.
+The hard part is not the model. It is keeping physical stock, meter readings, deliveries and cash in agreement, and
+being honest when they do not. So the core is deterministic: an append-only event store, versioned dip charts,
+exact arithmetic and a human approval queue. The Wetstock Investigator agent sits on top. It can read and compute
+through a permissioned gateway, explain a stock variance with cited hypotheses and draft an incident. It cannot
+approve, pay, edit a record or touch equipment, and it never calls a variance theft or a confirmed leak.
 
-I designed a hybrid architecture with deterministic calculation services, a workflow orchestrator, bounded specialist agents and human approval for consequential decisions. The project includes agent specifications, workflows, data model, API outline, governance controls, evaluation plan and synthetic examples, alongside a small tested Python reference layer.
+To test it, I wrote a simulator with labelled leaks, meter drift, short deliveries and data faults. Over 3,600
+simulated tank-days it flagged every anomaly episode with 0.3% false alarms, and a slow 1 L/hour leak in a median of
+3 days. Telling meter drift from a slow leak is still the weak spot: about two times in three.
 
-The key principle: **AI should help investigate and explain operational exceptions; verified services and accountable people should remain in control.**
-
-This is a system-design portfolio project and early prototype, not a production deployment. Feedback on the architecture and agent boundaries is welcome.
+The principle: **AI should help investigate and explain operational exceptions; verified services and accountable
+people stay in control.** Synthetic data only; feedback welcome.
 
 ## Interview explanation
-"I started with the operational workflow rather than adding agents everywhere. I separated physical-stock calculations and financial reconciliation into deterministic services. Agents are used where language understanding and evidence synthesis add value, such as investigating stock variance or explaining delivery discrepancies. I added strict permissions, approval gates and auditability because an operational AI system must not independently move money, alter records or control safety equipment."
+"I started with the operational workflow rather than adding agents everywhere. Stock and money calculations are
+deterministic services on an append-only store, so every number can be traced and replayed. The agent's job is the
+part that needs judgement: looking at a run of residuals and saying whether it looks more like a constant loss, a
+meter mis-registering on one nozzle, or a short delivery, with the evidence and a confidence. I tested that on a
+simulator where I know the truth, compared it with a simple threshold rule, and measured where it fails. The agent
+has no tool that moves money or controls equipment, and approvals bind the exact payload, so even a compromised
+prompt cannot approve anything."
