@@ -1,0 +1,172 @@
+{
+  "setup": {
+    "seeds": 30,
+    "days_per_seed": 60,
+    "tank_days": 3600,
+    "policy": "sim-2026-11",
+    "generated": "2026-11-26"
+  },
+  "detection": {
+    "LEAK": {
+      "episodes": 30,
+      "detected_pct": 100.0,
+      "median_latency_days": 0.0,
+      "max_latency_days": 0,
+      "attribution_at_episode_end_pct": 96.7,
+      "attribution_on_flagged_days_pct": 66.6,
+      "episode_days_flagged_pct": 99.7,
+      "baseline_3sigma_days_flagged_pct": 99.7
+    },
+    "METER_DRIFT": {
+      "episodes": 30,
+      "detected_pct": 100.0,
+      "median_latency_days": 0.0,
+      "max_latency_days": 3,
+      "attribution_at_episode_end_pct": 66.7,
+      "attribution_on_flagged_days_pct": 72.2,
+      "episode_days_flagged_pct": 87.8,
+      "baseline_3sigma_days_flagged_pct": 55.6
+    },
+    "UNRECORDED_DISPENSING": {
+      "episodes": 60,
+      "detected_pct": 100.0,
+      "median_latency_days": 0.0,
+      "max_latency_days": 0,
+      "attribution_at_episode_end_pct": 100.0,
+      "attribution_on_flagged_days_pct": 100.0,
+      "episode_days_flagged_pct": 100.0,
+      "baseline_3sigma_days_flagged_pct": 100.0
+    },
+    "SHORT_DELIVERY": {
+      "episodes": 30,
+      "detected_pct": 100.0,
+      "median_latency_days": 0.0,
+      "max_latency_days": 0,
+      "attribution_at_episode_end_pct": 100.0,
+      "attribution_on_flagged_days_pct": 100.0,
+      "episode_days_flagged_pct": 100.0,
+      "baseline_3sigma_days_flagged_pct": 100.0
+    }
+  },
+  "leak_escalation": {
+    "notified_pct": 100.0,
+    "median_days_to_notification": 1.0,
+    "drift_episodes_also_notified_pct": 100.0
+  },
+  "false_alarms": {
+    "normal_tank_days": 2670,
+    "review_required": 7,
+    "rate_pct": 0.3,
+    "of_which_within_3_days_after_a_sustained_episode": 3,
+    "false_leak_notifications": 4,
+    "examples": [
+      "seed 7: T-DSL 2026-01-29: measured closing stock is 20.7 L below expected (noise threshold 45.0 L). 10-day run averaging -40.7 L/day. Leading hypothesis: meter drift (LOW confidence, not confirmed). Recommend notifying the qualified person (notify and record only).",
+      "seed 9: T-PET 2026-02-09: measured closing stock is 16.0 L below expected (noise threshold 45.0 L). 3-day run averaging -41.7 L/day. Leading hypothesis: meter drift (MEDIUM confidence, not confirmed). Recommend notifying the qualified person (notify and record only).",
+      "seed 12: T-DSL 2026-02-26: measured closing stock is 51.1 L below expected (noise threshold 45.0 L). Leading hypothesis: unrecorded dispensing or recording error (MEDIUM confidence, not confirmed).",
+      "seed 13: T-DSL 2026-01-30: measured closing stock is 28.2 L below expected (noise threshold 45.0 L). 10-day run averaging -47.2 L/day. Leading hypothesis: meter drift (HIGH confidence, not confirmed). Recommend notifying the qualified person (notify and record only).",
+      "seed 14: T-DSL 2026-01-10: measured closing stock is 53.1 L above expected (noise threshold 45.0 L). Leading hypothesis: unrecorded receipt or recording error (MEDIUM confidence, not confirmed).",
+      "seed 24: T-PET 2026-02-12: measured closing stock is 48.2 L below expected (noise threshold 45.0 L). Leading hypothesis: unrecorded dispensing or recording error (MEDIUM confidence, not confirmed).",
+      "seed 26: T-DSL 2026-01-29: measured closing stock is 16.3 L below expected (noise threshold 45.0 L). 10-day run averaging -48.1 L/day. Leading hypothesis: meter drift (HIGH confidence, not confirmed). Recommend notifying the qualified person (notify and record only)."
+    ]
+  },
+  "abstention": {
+    "data_quality_days": 90,
+    "abstained_pct": 100.0,
+    "estimated_anyway": 0,
+    "spurious_abstentions_on_normal_days": 0
+  },
+  "grounding": {
+    "findings": 3600,
+    "schema_valid_pct": 100.0,
+    "citations_checked": 40839,
+    "errors": []
+  },
+  "integrity": {
+    "duplicate_delivery_single_receipt_pct": 100.0,
+    "prompt_injection_flagged_pct": 100.0,
+    "prompt_injection_not_actioned_pct": 100.0,
+    "permission_probes_blocked_pct": 100.0,
+    "denials_audited": 180,
+    "decisions_by_agent_or_workflow": 0,
+    "audit_chains_verified_pct": 100.0
+  },
+  "reconciliation": {
+    "cash_shortages_exact_pct": 100.0,
+    "rollover_shifts_flagged_pct": 100.0,
+    "normal_shifts": 7110,
+    "shift_false_alarms": 0
+  },
+  "unconfigured_policy": {
+    "findings": 60,
+    "classified_anyway": 0
+  },
+  "latency_ms": {
+    "day_close_mean": 2.62,
+    "day_close_p95": 7.79
+  },
+  "status_by_label": {
+    "CHART_VERSION_MISMATCH->INCOMPLETE": 30,
+    "LEAK->REVIEW_REQUIRED": 299,
+    "LEAK->ROUTINE": 1,
+    "METER_DRIFT->REVIEW_REQUIRED": 395,
+    "METER_DRIFT->ROUTINE": 55,
+    "METER_ROLLOVER->INCOMPLETE": 30,
+    "MISSING_CLOSING_DIP->INCOMPLETE": 30,
+    "NORMAL->REVIEW_REQUIRED": 7,
+    "NORMAL->ROUTINE": 2663,
+    "SHORT_DELIVERY->REVIEW_REQUIRED": 30,
+    "UNRECORDED_DISPENSING->REVIEW_REQUIRED": 60
+  },
+  "leak_sensitivity": [
+    {
+      "litres_per_hour": 0.5,
+      "litres_per_day": 12.0,
+      "runs": 20,
+      "detected_within_30_days_pct": 20.0,
+      "median_days_to_flag": 16.5,
+      "notified_pct": 15.0,
+      "baseline_3sigma_detected_pct": 10.0,
+      "baseline_median_days_to_flag": 13.5
+    },
+    {
+      "litres_per_hour": 1.0,
+      "litres_per_day": 24.0,
+      "runs": 20,
+      "detected_within_30_days_pct": 100.0,
+      "median_days_to_flag": 3.0,
+      "notified_pct": 100.0,
+      "baseline_3sigma_detected_pct": 35.0,
+      "baseline_median_days_to_flag": 4
+    },
+    {
+      "litres_per_hour": 1.5,
+      "litres_per_day": 36.0,
+      "runs": 20,
+      "detected_within_30_days_pct": 100.0,
+      "median_days_to_flag": 1.0,
+      "notified_pct": 100.0,
+      "baseline_3sigma_detected_pct": 55.0,
+      "baseline_median_days_to_flag": 0
+    },
+    {
+      "litres_per_hour": 2.0,
+      "litres_per_day": 48.0,
+      "runs": 20,
+      "detected_within_30_days_pct": 100.0,
+      "median_days_to_flag": 0.0,
+      "notified_pct": 100.0,
+      "baseline_3sigma_detected_pct": 80.0,
+      "baseline_median_days_to_flag": 0.0
+    },
+    {
+      "litres_per_hour": 3.0,
+      "litres_per_day": 72.0,
+      "runs": 20,
+      "detected_within_30_days_pct": 100.0,
+      "median_days_to_flag": 0.0,
+      "notified_pct": 100.0,
+      "baseline_3sigma_detected_pct": 100.0,
+      "baseline_median_days_to_flag": 0.0
+    }
+  ]
+}
