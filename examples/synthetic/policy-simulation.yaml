@@ -1,0 +1,33 @@
+# Policy for the synthetic simulator ONLY.
+#
+# These thresholds are calibrated to the simulator's own noise model
+# (dip rod reading error ~0.8 mm, 0.1 cm recording resolution, small
+# handling noise), measured on anomaly-free runs. They are not allowable-loss
+# figures for any real station: decision D-03 keeps real thresholds
+# NOT_CONFIGURED until a qualified person validates and approves them.
+policy_version: sim-2026-11
+mode: advisory
+synthetic_only: true
+currency: INR
+measurement:
+  volume_unit: litre
+  decimal_precision: 3
+  require_chart_version: true
+  prohibit_dip_chart_extrapolation: true
+  # One standard deviation of the daily wetstock residual in the simulator.
+  wetstock_noise_sigma_litres: "15"
+delivery:
+  require_pre_and_post_measurement: true
+  require_proof_of_delivery: true
+  variance_tolerance_pct: "0.6"
+  variance_action: HUMAN_REVIEW
+finance:
+  payment_rounding_tolerance: "0.00"
+  autonomous_payment: false
+  autonomous_refund: false
+  autonomous_credit_issue: false
+  ledger_correction: REVERSAL_AND_REVIEW
+safety:
+  hardware_control_by_ai: false
+  emergency_shutdown_control_by_ai: false
+  notify_and_record_only: true
